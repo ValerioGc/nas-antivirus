@@ -1,5 +1,6 @@
 export const en = {
-  title: 'Antivirus',
+  sectionsLabel: 'Antivirus sections',
+  sections: { scans: 'Scans', quarantine: 'Quarantine', schedule: 'Scheduled' },
   loading: 'Loading',
   retry: 'Try again',
   save: 'Save',
@@ -17,11 +18,13 @@ export const en = {
   confirmDisable: 'Confirm disabling',
   loadingStatus: 'Reading the state of the antivirus',
   preparing: 'Getting the antivirus ready',
-  emptyQuarantineNote:
-    'Detected files moved to quarantine are listed here, isolated from the rest of the NAS.',
   scanCards: 'Options of each kind of scan',
-  intro: 'Scans, scheduling and quarantine of the files of the NAS.',
-  settings: 'Antivirus settings',
+  intro: {
+    scans: 'Search for threats in the files of the NAS.',
+    quarantine: 'Files detected and isolated, to restore or delete.',
+    schedule: 'Periodic scans and scans at startup and shutdown of the NAS.',
+  },
+  settings: 'Settings',
   enabled: 'Antivirus enabled',
   disabled: 'Antivirus disabled',
   enable: 'Enable antivirus',
@@ -30,7 +33,6 @@ export const en = {
   enabledNote:
     'The signatures are updated automatically and scheduled scans run even with the app closed.',
   progress: 'Operation progress',
-  scan: 'Scan',
   signaturesTitle: 'Antivirus signatures',
   updateSignatures: 'Update signatures',
   signatures: 'Antivirus signatures of {date}.',
@@ -58,7 +60,6 @@ export const en = {
     'Files already checked and unchanged are skipped by the next scans. Once the list is cleared, all files are checked.',
   forgetScanned: 'Forget the files already scanned',
   clean: 'Scan completed with no threats detected.',
-  quarantine: 'Quarantine',
   emptyQuarantine: 'Quarantine is empty.',
   moveToQuarantine: 'Move to quarantine',
   restore: 'Restore',
@@ -67,8 +68,7 @@ export const en = {
     'The file will return to its original location and may contain a threat. An existing file is not overwritten.',
   deleteNote: 'The quarantined file will be deleted permanently.',
   autoQuarantine: 'Automatic quarantine',
-  quarantineNote:
-    'Detected files are isolated and can be restored or deleted. Without automatic quarantine, threats are only reported.',
+  autoQuarantineNote: 'Without automatic quarantine, threats are only reported.',
   bootScan: 'Scan at OS startup',
   shutdownScan: 'Scan at OS shutdown',
   lifecycleTitle: 'Startup and shutdown',
@@ -136,7 +136,6 @@ export const en = {
   chooseFolder: 'Choose folder from NAS',
   tabs: {
     general: 'General',
-    scheduler: 'Schedule',
     scans: 'Scans',
     quarantine: 'Quarantine',
   },

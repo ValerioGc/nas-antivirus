@@ -36,6 +36,20 @@ export interface AntivirusSettings {
   schedules: AntivirusSchedule[];
 }
 
+/** The part of the settings about the scans that start on their own. */
+export type ScheduleSettings = Pick<
+  AntivirusSettings,
+  'schedulerEnabled' | 'bootScan' | 'shutdownScan' | 'schedules'
+>;
+
+export type SectionCode = 'scans' | 'quarantine' | 'schedule';
+
+/** The date of the signatures as shown, and whether they are old. */
+export interface SignaturesState {
+  outdated: boolean;
+  text: string;
+}
+
 export interface AntivirusDetection {
   id: string;
   path: string;

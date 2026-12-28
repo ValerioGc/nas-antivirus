@@ -1,5 +1,6 @@
 export const it = {
-  title: 'Antivirus',
+  sectionsLabel: 'Sezioni dell’antivirus',
+  sections: { scans: 'Scansioni', quarantine: 'Quarantena', schedule: 'Pianificate' },
   loading: 'Caricamento in corso',
   retry: 'Riprova',
   save: 'Salva',
@@ -17,11 +18,13 @@ export const it = {
   confirmDisable: 'Conferma disattivazione',
   loadingStatus: 'Lettura dello stato dell’antivirus in corso',
   preparing: 'Preparazione dell’antivirus in corso',
-  emptyQuarantineNote:
-    'I file rilevati spostati in quarantena vengono elencati qui, isolati dal resto del NAS.',
   scanCards: 'Opzioni di ogni tipo di scansione',
-  intro: 'Scansioni, pianificazione e quarantena dei file del NAS.',
-  settings: 'Impostazioni antivirus',
+  intro: {
+    scans: 'Ricerca di minacce nei file del NAS.',
+    quarantine: 'File rilevati e isolati, da ripristinare o eliminare.',
+    schedule: 'Scansioni periodiche e scansioni all’avvio e allo spegnimento del NAS.',
+  },
+  settings: 'Impostazioni',
   enabled: 'Antivirus abilitato',
   disabled: 'Antivirus disabilitato',
   enable: 'Abilita antivirus',
@@ -30,7 +33,6 @@ export const it = {
   enabledNote:
     'Le firme vengono aggiornate automaticamente e le scansioni pianificate vengono eseguite anche con l’app chiusa.',
   progress: 'Avanzamento operazione',
-  scan: 'Scansione',
   signaturesTitle: 'Firme antivirus',
   updateSignatures: 'Aggiorna firme',
   signatures: 'Firme antivirus del {date}.',
@@ -59,7 +61,6 @@ export const it = {
     'I file già controllati e non modificati vengono saltati dalle scansioni successive. Dopo la cancellazione dell’elenco vengono controllati tutti.',
   forgetScanned: 'Dimentica i file già scansionati',
   clean: 'Scansione completata senza minacce rilevate.',
-  quarantine: 'Quarantena',
   emptyQuarantine: 'La quarantena è vuota.',
   moveToQuarantine: 'Sposta in quarantena',
   restore: 'Ripristina',
@@ -68,8 +69,7 @@ export const it = {
     'Il file tornerà nel percorso originale e può contenere una minaccia. Un file già presente non viene sovrascritto.',
   deleteNote: 'Il file in quarantena verrà eliminato definitivamente.',
   autoQuarantine: 'Quarantena automatica',
-  quarantineNote:
-    'I file rilevati vengono isolati e possono essere ripristinati o eliminati. Senza quarantena automatica le minacce vengono solo segnalate.',
+  autoQuarantineNote: 'Senza quarantena automatica le minacce vengono solo segnalate.',
   bootScan: "Scansione all'avvio del sistema",
   shutdownScan: 'Scansione allo spegnimento del sistema',
   lifecycleTitle: 'Avvio e spegnimento',
@@ -140,7 +140,6 @@ export const it = {
   chooseFolder: 'Scegli cartella dal NAS',
   tabs: {
     general: 'Generale',
-    scheduler: 'Pianificazione',
     scans: 'Scansioni',
     quarantine: 'Quarantena',
   },

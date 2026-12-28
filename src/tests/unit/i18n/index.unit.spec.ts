@@ -21,8 +21,8 @@ describe('the texts of the application', () => {
     const { t } = useI18n();
     setLocale('en');
     expect(document.documentElement.lang).toBe('en');
-    expect(t.value.quarantine).toBe('Quarantine');
+    expect(t.value.sections.quarantine).toBe('Quarantine');
     setLocale('it');
-    expect(t.value.quarantine).toBe('Quarantena');
+    expect(t.value.sections.quarantine).toBe('Quarantena');
   });
 });

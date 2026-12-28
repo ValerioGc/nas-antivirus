@@ -9,8 +9,9 @@ manifest and version are in `nas-app.json`, `package.json` and the Cargo metadat
 
 ```text
 src/
-  App.vue                       # The page in its scrolling area
-  components/antivirus/         # Page, settings, choice and options of the scan, progress
+  App.vue                       # Aside, state of the antivirus shared by the sections, settings
+  components/sections/          # ScansPage, QuarantinePage, SchedulePage
+  components/antivirus/         # Settings, choice and options of the scan, threats, progress
   components/common/            # CommonModal (on NasModal), CollapsibleCard, EmptyState
   composables/useAntivirus.ts   # State and actions
   composables/usePowerSchedule.ts # Times when the NAS is off, for the scheduled scans
@@ -31,12 +32,14 @@ pass through `postMessage`.
 answer at once that they were taken in charge. `antivirus-update` is offered only when the launcher
 answers with `operation.step`.
 
-`AntivirusSettingsModal` edits a copy and saves it explicitly. Its General tab emits `toggle`, which
-the page forwards as `antivirus-enable`, closing the window to show the progress.
+`App.vue` reads the state once for every section and keeps the sections alive, so the choices made in
+one are still there on return. `AntivirusSettingsModal` edits a copy and saves it explicitly. Its
+General tab emits `toggle`, which `App.vue` forwards as `antivirus-enable`, closing the window to
+show the progress.
 
-The Schedule tab reads `power-schedule` every time the window opens. It forbids saving active jobs
-while the NAS is off and warns about a shutdown or restart within 30 minutes, even across midnight.
-If the rules cannot be read, the limit is reported and the settings can still be saved.
+`SchedulePage` edits a copy of its part of the settings, saved with its own button. It reads
+`power-schedule` every time the section opens, forbids saving active jobs while the NAS is off and
+warns about a shutdown or restart within 30 minutes, even across midnight. If the rules cannot be read, the limit is reported and the settings can still be saved.
 
 `pickPath` opens the picker of File Manager and converts the logical path into an absolute one under
 `/srv/storage`, without downloading the file into the browser.

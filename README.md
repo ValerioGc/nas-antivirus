@@ -3,12 +3,14 @@
 External application for the NAS launcher that scans the files of the NAS with ClamAV and isolates the
 threats it finds.
 
+The aside on the left moves between Scans, Quarantine and Scheduled.
+
 - **Installation**: the launcher installs `clamav` and `clamav-freshclam` with the application, then downloads the signatures and turns the antivirus on. Uninstalling the application stops scans and updates and removes the packages, unless another application needs them. Settings and quarantine stay for a later installation.
 - **Scans**: full, quick, single file or custom, chosen from cards and started with a button. Files and folders are chosen through File Manager or written as absolute paths. The quick scan skips the files found clean and not changed since, the custom one does so on request, and after 30 days a file is checked again.
 - **Schedule**: periodic scans follow the time zone of the NAS and run with the application closed. The times when the NAS is off are refused, and a shutdown or restart within 30 minutes is reported. Two options, off by default, scan at boot and at shutdown.
 - **Quarantine**: automatic by default. An isolated file can be restored, without overwriting an existing one, or deleted for good after a confirmation.
 - **Signatures**: updated on their own while the antivirus is on, or at once from the settings. Their date is shown, with a warning after seven days without updates.
-- **Settings**: the tabs General, Schedule, Scans and Quarantine. General also turns the antivirus off, which keeps engine, settings and quarantine.
+- **Settings**: at the bottom of the aside, with the tabs General, Scans and Quarantine. General also turns the antivirus off, which keeps engine, settings and quarantine.
 
 Results, threats and errors produce notifications of the launcher.
 

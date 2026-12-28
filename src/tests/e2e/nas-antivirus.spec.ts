@@ -107,7 +107,7 @@ test('only the content scrolls on desktop and mobile', async ({ page }) => {
   }
 });
 
-test('antivirus installs on request, scans files and saves periodic jobs in tabbed settings', async ({
+test('antivirus installs on request, scans files and saves periodic jobs in their section', async ({
   page,
 }) => {
   const app = await openInShell(page);
@@ -128,23 +128,27 @@ test('antivirus installs on request, scans files and saves periodic jobs in tabb
   await expect(app.getByText('Scansione completata senza minacce rilevate.')).toBeVisible();
   await app.getByTestId('antivirus_settings').click();
   const dialog = app.getByRole('dialog');
-  await expect(dialog.getByRole('tab')).toHaveCount(4);
+  await expect(dialog.getByRole('tab')).toHaveCount(3);
   await dialog.getByRole('tab', { name: 'Scansioni' }).click();
   for (const kind of ['quick', 'full', 'file', 'custom']) {
     await expect(dialog.getByTestId(`antivirus_options_${kind}`)).toBeVisible();
   }
-  await dialog.getByRole('tab', { name: 'Pianificazione' }).click();
-  await dialog.getByTestId('antivirus_scheduler_switch').click();
-  await dialog.getByTestId('antivirus_bootScan_card').locator('summary').click();
-  await dialog.getByTestId('antivirus_bootScan_switch').click();
-  await dialog.getByTestId('antivirus_bootScan_kind').selectOption('full');
-  await dialog.getByTestId('antivirus_shutdownScan_card').locator('summary').click();
-  await dialog.getByTestId('antivirus_shutdownScan_switch').click();
-  await dialog.getByTestId('antivirus_shutdownScan_kind').selectOption('quick');
-  await dialog.getByRole('button', { name: 'Aggiungi scansione pianificata' }).click();
-  await expect(dialog.getByTestId('antivirus_job_0')).toHaveAttribute('open', '');
-  await dialog.getByRole('button', { name: 'Salva', exact: true }).click();
-  await expect(dialog).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Annulla' }).click();
+  await app.getByTestId('section_schedule').click();
+  await app.getByTestId('antivirus_scheduler_switch').click();
+  await app.getByTestId('antivirus_bootScan_card').locator('summary').click();
+  await app.getByTestId('antivirus_bootScan_switch').click();
+  await app.getByTestId('antivirus_bootScan_kind').selectOption('full');
+  await app.getByTestId('antivirus_shutdownScan_card').locator('summary').click();
+  await app.getByTestId('antivirus_shutdownScan_switch').click();
+  await app.getByTestId('antivirus_shutdownScan_kind').selectOption('quick');
+  await app.getByRole('button', { name: 'Aggiungi scansione pianificata' }).click();
+  await expect(app.getByTestId('antivirus_job_0')).toHaveAttribute('open', '');
+  await app.getByTestId('antivirus_schedule_save').click();
+  await expect(app.getByTestId('antivirus_schedule_save')).toBeDisabled();
+  await expect
+    .poll(async () => (await asked(page)).map(([type]) => type))
+    .toContain('antivirus-settings');
   const requests = await asked(page);
   expect(requests).toContainEqual([
     'antivirus-scan',
@@ -164,7 +168,8 @@ test('restores or deletes a file in quarantine, and turns the antivirus off from
   const app = await openInShell(page);
   await app.getByTestId('antivirus_open_settings').click();
   await app.getByRole('dialog').getByTestId('antivirus_enable').click();
-  const entry = app.getByTestId('quarantine_q-eicar');
+  await app.getByTestId('section_quarantine').click();
+  const entry = app.getByTestId('threat_q-eicar');
   await expect(entry).toContainText('Eicar-Test-Signature');
   await expect(entry).toContainText('/srv/storage/Documenti/eicar.com');
 
@@ -175,7 +180,7 @@ test('restores or deletes a file in quarantine, and turns the antivirus off from
   expect(await asked(page)).toContainEqual(['antivirus-restore', { id: 'q-eicar' }]);
 
   await app
-    .getByTestId('quarantine_q-eicar-zip')
+    .getByTestId('threat_q-eicar-zip')
     .getByRole('button', { name: 'Elimina definitivamente' })
     .click();
   await expect(app.getByRole('dialog')).toContainText('verrà eliminato definitivamente');
